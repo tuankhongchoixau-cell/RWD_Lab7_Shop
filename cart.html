@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RWD Shop - Giỏ hàng và đặt hàng</title>
+
+    <meta name="description"
+          content="RWD Shop - Cửa hàng đồ ăn nhanh với hamburger, gà rán, khoai tây chiên và đồ uống. Đặt món nhanh chóng, tiện lợi.">
+
+    <meta name="theme-color" content="#ff6b35">
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/img/favicon.svg">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">S</span>
+                <span>RWD<span class="logo-highlight">SHOP</span></span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Mở menu"
+                    aria-expanded="false"
+                    aria-controls="siteNav">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="site-nav" id="siteNav">
+
+                <a href="index.html">Trang chủ</a>
+
+                <a href="index.html#products">Sản phẩm</a>
+
+                <a href="cart.html" class="cart-link active">
+                    <span class="cart-icon">🛒</span>
+                    <span>Giỏ hàng</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="cart-page">
+
+        <div class="container">
+
+            <!-- TIÊU ĐỀ -->
+            <div class="cart-heading">
+
+                <p class="section-label">RWD SHOP</p>
+
+                <h1>Giỏ hàng của bạn</h1>
+
+                <p>
+                    Kiểm tra sản phẩm và thông tin đặt hàng.
+                </p>
+
+            </div>
+
+
+            <!-- DANH SÁCH GIỎ HÀNG -->
+            <div class="cart-layout">
+
+                <section class="cart-panel">
+
+                    <div class="cart-panel-heading">
+                        <h2>Sản phẩm trong giỏ hàng</h2>
+                    </div>
+
+                    <div id="cartItems"></div>
+
+                </section>
+
+
+                <!-- TỔNG ĐƠN HÀNG -->
+                <aside class="cart-summary">
+
+                    <h2>Tổng đơn hàng</h2>
+
+                    <div class="summary-row">
+
+                        <span>Số lượng sản phẩm</span>
+
+                        <strong id="summaryQuantity">0</strong>
+
+                    </div>
+
+                    <div class="summary-row total-row">
+
+                        <span>Tổng tiền</span>
+
+                        <strong id="summaryTotal">0 ₫</strong>
+
+                    </div>
+
+                    <a href="index.html#products"
+                       class="btn-primary continue-btn">
+
+                        Tiếp tục mua sắm
+
+                    </a>
+
+                </aside>
+
+            </div>
+
+
+            <!-- FORM ĐẶT HÀNG -->
+            <section class="checkout-panel" id="checkoutSection">
+
+                <div class="checkout-heading">
+
+                    <p class="section-label">HOÀN TẤT ĐƠN HÀNG</p>
+
+                    <h2>Thông tin đặt hàng</h2>
+
+                    <p>
+                        Vui lòng nhập thông tin để hoàn tất đơn hàng.
+                    </p>
+
+                </div>
+
+
+                <!-- THÔNG BÁO ĐẶT HÀNG THÀNH CÔNG -->
+                <div class="order-success"
+                     id="orderSuccess"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+
+                    <span class="success-icon">✓</span>
+
+                    <div>
+                        <h3>Đặt hàng thành công!</h3>
+
+                        <p id="successMessage">
+                            Cảm ơn bạn đã đặt hàng tại RWD Shop.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- FORM -->
+                <form id="orderForm" novalidate>
+
+                    <div class="checkout-grid">
+
+
+                        <!-- HỌ TÊN -->
+                        <div class="checkout-field">
+
+                            <label for="customerName">
+                                Họ và tên <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                name="customerName"
+                                placeholder="Nhập họ và tên"
+                                autocomplete="name"
+                                aria-describedby="nameError"
+                                required>
+
+                            <small class="field-error"
+                                   id="nameError"></small>
+
+                        </div>
+
+
+                        <!-- SỐ ĐIỆN THOẠI -->
+                        <div class="checkout-field">
+
+                            <label for="customerPhone">
+                                Số điện thoại <span>*</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="customerPhone"
+                                name="customerPhone"
+                                placeholder="Ví dụ: 0901234567"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                maxlength="10"
+                                aria-describedby="phoneError"
+                                required>
+
+                            <small class="field-error"
+                                   id="phoneError"></small>
+
+                        </div>
+
+
+                        <!-- ĐỊA CHỈ -->
+                        <div class="checkout-field full-width">
+
+                            <label for="customerAddress">
+                                Địa chỉ nhận hàng <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerAddress"
+                                name="customerAddress"
+                                placeholder="Nhập địa chỉ nhận hàng"
+                                autocomplete="street-address"
+                                aria-describedby="addressError"
+                                required>
+
+                            <small class="field-error"
+                                   id="addressError"></small>
+
+                        </div>
+
+
+                        <!-- GHI CHÚ -->
+                        <div class="checkout-field full-width">
+
+                            <label for="customerNote">
+                                Ghi chú
+                                <span class="optional">(Không bắt buộc)</span>
+                            </label>
+
+                            <textarea
+                                id="customerNote"
+                                name="customerNote"
+                                rows="4"
+                                placeholder="Ghi chú thêm về đơn hàng..."></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- THÔNG BÁO LỖI ĐẶT HÀNG -->
+                    <p id="orderFormMessage"
+                       class="order-form-message"
+                       role="alert"></p>
+
+
+                    <!-- NÚT ĐẶT HÀNG -->
+                    <button type="submit"
+                            class="btn-primary order-submit-btn"
+                            id="placeOrderBtn">
+
+                        Đặt hàng
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <a href="index.html" class="logo footer-logo">
+
+                    <span class="logo-icon">S</span>
+
+                    <span>RWD<span class="logo-highlight">SHOP</span></span>
+
+                </a>
+
+                <p>Đồ ăn ngon - Trải nghiệm tuyệt vời.</p>
+
+            </div>
+
+            <p class="copyright">
+                © 2026 RWD Shop. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/cart.js" defer></script>
+
+</body>
+</html>
